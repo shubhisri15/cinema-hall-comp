@@ -34,3 +34,7 @@ main {
   background-color: lightgreen;
   color: dark
 }
+
+.booked {
+  background-color: gray;
+}

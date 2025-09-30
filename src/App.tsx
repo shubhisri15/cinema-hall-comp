@@ -26,7 +26,7 @@ type SeatType = {
 }
 
 const defaultConfig = {
-  bookedSeats: [],
+  bookedSeats: ['A-8', 'B-5', 'C-4'],
   layout: {
     rows: 8,
     seatsPerRow: 12,
@@ -88,11 +88,12 @@ function CinemaBookingComponent({ config }: CinemaBookingProps) {
             Array.from({ length: cols }).map((_, seatIdx) => {
               const seatLabel = `${String.fromCharCode(65 + rowIdx)}-${seatIdx + offset + 1}`
               const isSelected = selectedSeats.includes(seatLabel)
+              const isBooked = config.bookedSeats.includes(seatLabel)
 
               return (
-                <div className={`seat ${isSelected ? 'selected' : ''}`} onClick={() => toggleSeat(seatLabel)}>
+                <button className={`seat ${isSelected ? 'selected' : ''} ${isBooked ? 'booked' : ''}`} onClick={() => toggleSeat(seatLabel)} disabled={isBooked}>
                   {seatLabel}
-                </div>
+                </button>
               )}
             ) 
           )}
